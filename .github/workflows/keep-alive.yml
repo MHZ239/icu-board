@@ -1,0 +1,16 @@
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: "0 6 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping database
+        run: |
+          KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3cGpxcHFkamt2aHluYWFkc2t5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxNDMxMzgsImV4cCI6MjEwODcxOTEzOH0.zEaUqAyY0PMnodVMukTgpMVV84R8ipq6ZJLX2V51ILM"
+          curl -sS "https://zwpjqpqdjkvhynaadsky.supabase.co/rest/v1/flag_res?select=qid&limit=1" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
