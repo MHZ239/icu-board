@@ -774,17 +774,17 @@
       const rows = trials.filter((tr) => !qq || [tr.name, tr.title, tr.reference, ...tr.findings].join(" ").toLowerCase().includes(qq));
       count.textContent = `${rows.length} of ${trials.length} trials`;
       tbody.replaceChildren(...rows.map((tr) => h("tr", {},
-        h("td", {}, h("strong", {}, tr.name)), h("td", { class: "tnum" }, tr.year || "—"),
-        ltr(h("td", { style: "min-width:220px" }, tr.title || h("span", { class: "faint" }, "Not cited separately"))),
-        ltr(h("td", { style: "min-width:260px" }, tr.findings.filter((f) => f !== guide(tr))[0] || tr.findings[0] || "—")),
-        ltr(h("td", { style: "min-width:200px" }, guide(tr) || h("span", { class: "faint" }, "Not stated in the source explanations"))),
-        h("td", {}, h("div", { class: "chips" }, tr.questions.map(qChip))))));
+        h("td", { class: "tr-name" }, h("strong", {}, tr.name), h("span", { class: "tr-year tnum" }, tr.year ? ` · ${tr.year}` : "")), h("td", { class: "tnum tr-ycol" }, tr.year || "—"),
+        ltr(h("td", { class: "w-220", "data-label": "Population / intervention" }, tr.title || h("span", { class: "faint" }, "Not cited separately"))),
+        ltr(h("td", { class: "w-260", "data-label": "Main finding" }, tr.findings.filter((f) => f !== guide(tr))[0] || tr.findings[0] || "—")),
+        ltr(h("td", { class: "w-200", "data-label": "Guideline impact" }, guide(tr) || h("span", { class: "faint" }, "Not stated in the source explanations"))),
+        h("td", { "data-label": "Questions" }, h("div", { class: "chips" }, tr.questions.map(qChip))))));
       if (!rows.length) tbody.append(h("tr", {}, h("td", { colspan: "6" }, empty("No trials match", ""))));
     }
     input.oninput = HS.debounce(draw, 100); draw();
     return h("div", {}, pageHead(t("trials"), "Every landmark trial named in the bank. The title gives the population and intervention; findings and guideline context are quoted from the explanations.", [homeCrumb(), { label: t("trials") }]),
       h("div", { class: "row", style: "margin-bottom:12px" }, input, count),
-      h("div", { class: "card table-wrap", style: "padding:0" }, h("table", { class: "t" }, h("thead", {}, h("tr", {}, ["Trial", "Year", "Population / intervention (title)", "Main finding", "Guideline impact", "Questions"].map((x) => h("th", { scope: "col" }, x)))), tbody)));
+      h("div", { class: "card table-wrap trials-wrap", style: "padding:0" }, h("table", { class: "t trials-t" }, h("thead", {}, h("tr", {}, ["Trial", "Year", "Population / intervention (title)", "Main finding", "Guideline impact", "Questions"].map((x) => h("th", { scope: "col" }, x)))), tbody)));
   };
 
   /* ------------------------------------------------------------------ references */
